@@ -3,8 +3,8 @@ import { io } from 'socket.io-client';
 import axios from 'axios';
 import { generateNearbyStations, fetchRealStationsFromOSM, fetchRealStationsFromOCM, deduplicateStations } from '../utils/routeStationCalculator';
 
-const API_BASE = import.meta.env?.VITE_API_BASE || 'http://localhost:5000/api';
-const SOCKET_URL = import.meta.env?.VITE_SOCKET_URL || 'http://localhost:5000';
+const API_BASE = process.env.REACT_APP_API_BASE || 'http://localhost:5000/api';
+const SOCKET_URL = process.env.REACT_APP_SOCKET_URL || 'http://localhost:5000';
 
 export function useEVSystem() {
   const [telemetry, setTelemetry] = useState(null);

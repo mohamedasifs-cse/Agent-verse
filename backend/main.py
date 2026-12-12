@@ -34,6 +34,15 @@ app.state.sio = sio
 from routes.api import router as api_router
 app.include_router(api_router)
 
+@app.get("/")
+async def root():
+    return {
+        "name": "EV Multi-Agent OS API",
+        "status": "running",
+        "docs": "/docs",
+        "health": "/health"
+    }
+
 @app.get("/health")
 async def health():
     return {
