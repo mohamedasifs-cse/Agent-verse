@@ -5,7 +5,6 @@ import VehicleLogin from './components/VehicleLogin';
 import WelcomeSplash from './components/WelcomeSplash';
 import WelcomeBanner from './components/WelcomeBanner';
 import EVVehicleLoader from './components/EVVehicleLoader';
-import AgentSidePanel from './components/AgentSidePanel';
 import Dashboard3D from './components/Dashboard3D';
 import ChargingMap from './components/ChargingMap';
 import EmergencyPanel from './components/EmergencyPanel';
