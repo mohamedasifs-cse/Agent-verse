@@ -221,7 +221,6 @@ export default function App() {
     }
   });
   const [showWelcomeBanner, setShowWelcomeBanner] = useState(true);
-  const [isSidePanelOpen, setIsSidePanelOpen] = useState(false);
 
   const selectedVehicle = userSession?.vehicleModel || userSession?.vehicleName || localStorage.getItem('selectedVehicle') || 'Porsche Taycan EV';
   const selectedVehicleType = userSession?.vehicleType || localStorage.getItem('selectedVehicleType') || 'car';
@@ -651,22 +650,6 @@ export default function App() {
       }}>
         {/* Left side: Hamburger 3-lines menu + Logo */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <button
-            onClick={() => setIsSidePanelOpen(true)}
-            className="btn-secondary active"
-            style={{
-              display: 'flex', alignItems: 'center', gap: 6,
-              fontSize: 12, fontWeight: 800, padding: '6px 14px',
-              background: 'rgba(0, 240, 255, 0.15)',
-              borderColor: 'rgba(0, 240, 255, 0.4)',
-              color: '#00f0ff',
-              cursor: 'pointer',
-            }}
-            title="Open AI Agents Left Side Panel (11 Agents)"
-          >
-            <span style={{ fontSize: 16 }}>☰</span> AI AGENTS (11)
-          </button>
-
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div style={{
               width: 32, height: 32,
@@ -1454,15 +1437,6 @@ export default function App() {
 
         </AnimatePresence>
       </main>
-
-      {/* ── AI Agents Side Panel Drawer (Toggled by ☰) ── */}
-      <AgentSidePanel
-        isOpen={isSidePanelOpen}
-        onClose={() => setIsSidePanelOpen(false)}
-        agentResults={analysisResult?.agents}
-        isAnalyzing={isAnalyzing}
-        onRunAnalysis={handleAnalyze}
-      />
 
       {/* ── Charging Station Details & Slot Booking Modal ── */}
       <StationBookingModal
