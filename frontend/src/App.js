@@ -670,9 +670,33 @@ export default function App() {
 
         {/* Right side */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div className="rydex-badge accent" style={{ fontSize: 12, fontWeight: 800 }}>
-            {currentVehicleConfig.type === 'bike' ? '🏍' : '🚗'} {currentVehicleConfig.name} ({currentVehicleConfig.type === 'bike' ? 'Electric Bike' : 'Electric Car'})
-          </div>
+          {/* Vehicle Switcher */}
+          {(userSession?.vehicles?.length > 0) && (
+            <div style={{ position: 'relative' }}>
+              <select
+                value={userSession.activeVehicleId || ''}
+                onChange={e => {
+                  const v = userSession.vehicles.find(x => x.id === e.target.value);
+                  if (!v) return;
+                  const updated = { ...userSession, activeVehicleId: v.id, vehicleName: v.name, vehicleModel: v.name, vehicleType: v.type };
+                  setUserSession(updated);
+                  try { localStorage.setItem('ev_user_session', JSON.stringify(updated)); } catch {}
+                }}
+                style={{ fontSize: 12, fontWeight: 700, padding: '5px 10px', borderRadius: 8, background: 'rgba(0,240,255,0.1)', border: '1px solid rgba(0,240,255,0.4)', color: '#00f0ff', cursor: 'pointer', maxWidth: 180 }}
+              >
+                {userSession.vehicles.map(v => (
+                  <option key={v.id} value={v.id} style={{ background: '#111', color: '#fff' }}>
+                    {v.type === 'bike' ? '🏍' : '🚗'} {v.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          {!(userSession?.vehicles?.length > 0) && (
+            <div className="rydex-badge accent" style={{ fontSize: 12, fontWeight: 800 }}>
+              {currentVehicleConfig.type === 'bike' ? '🏍' : '🚗'} {currentVehicleConfig.name}
+            </div>
+          )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <div className={`status-dot ${connected ? 'connected' : 'disconnected'}`} />
             <span style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 500 }}>
