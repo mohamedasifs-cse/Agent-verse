@@ -226,7 +226,6 @@ function VehicleImageView({ soc, mode, speedKmh = 0, vehicleName = 'Porsche Tayc
   const isCharging = mode === 'charging';
   const isDriving = mode === 'driving';
   const isCritical = soc < 15;
-  const isTata = vehicleName.toLowerCase().includes('tata') || vehicleName.toLowerCase().includes('safari');
   const vConfig = getVehicleConfig(vehicleName, 'car');
   const [imgSrc, setImgSrc] = useState(vConfig.image || vConfig.fallbackImage);
 
@@ -636,6 +635,7 @@ function BatteryGaugeView({ telemetry, vehicleType = 'car', vehicleName = '' }) 
 }
 
 // ── Live 12-Agent Intelligence Hub Viewer ──────────────────────────────────────
+// eslint-disable-next-line no-unused-vars
 function AgentHubView({ agentResults }) {
   const allAgentsMeta = [
     { key: 'battery', title: 'Battery Intelligence', icon: '🔋', color: '#22c55e', role: 'SoC & Health Monitoring' },

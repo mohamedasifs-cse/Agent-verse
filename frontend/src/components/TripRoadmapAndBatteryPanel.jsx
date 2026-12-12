@@ -29,7 +29,6 @@ export default function TripRoadmapAndBatteryPanel({ telemetry, routeKm = 0, ori
   const initialEnergyNeededKwh = +((overallTripSocNeeded / 100) * batteryCapacityKwh).toFixed(1);
 
   const liveSocRequiredPct = Math.round((liveRemainingKm / maxFullRangeKm) * 100);
-  const liveEnergyNeededKwh = +((liveSocRequiredPct / 100) * batteryCapacityKwh).toFixed(1);
 
   // Predicted Arrival SoC: Current battery SoC minus live SoC required to complete trip
   const directArrivalSocPct = Math.max(0, Math.round(currentSoc - liveSocRequiredPct));

@@ -189,7 +189,6 @@ export default function App() {
     telemetry, activeAgents,
     analysisResult, isAnalyzing, stations, connected,
     setSimulatorMode, runAnalysis, fetchStations, setStations,
-    activeBooking, cancelBooking,
   } = evSystem;
 
 
